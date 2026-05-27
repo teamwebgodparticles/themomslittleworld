@@ -1,0 +1,318 @@
+{% if may_advanced_options %}
+<div id="may-advanced-options" class="hidden">
+{{ may_advanced_options_template.hidden }}
+{% if not options or options|length == 0 %}
+<hr/>
+<h3>{{ text_option }}</h3>
+{% endif %}
+{{ may_advanced_options_template.options }}
+</div>
+{{ may_advanced_options_template.style }}
+{{ may_advanced_options_template.js_helper }}
+{{ may_advanced_options_template.js_plugin }}
+<script type="text/javascript"><!--
+$('#product .form-group').eq(0).before($('#may-advanced-options').html());
+$('#may-advanced-options').remove();
+
+$('#product').mayAdvancedOptions({
+	prices: {
+		price: MayHelper.Price.toNumber("{{ price }}"),
+		special: MayHelper.Price.toNumber("{{ special }}"),
+		base: MayHelper.Price.toNumber("{{ tax }}")
+	},
+	point: parseInt("{{ points ? points : 0 }}"),
+	weight: parseFloat("{{ weight_value ? weight_value : 0 }}"),
+
+	actionButtonSelector: ['#button-cart'],
+	quantityErrorBefore: $('input[name="quantity"]'),
+	quantityErrorMessage: "{{ may_advanced_options_language['error_option_stock'] }}",
+
+	preselect: {
+		id: {{ preselected_option_value_id ?: 0 }},
+		wait: 0
+	},
+
+	currentProductId: {{ product_id }},
+	selectFirstOption: {{ may_advanced_options_config['select_first_option'] }}
+},{
+	model: function(option) {
+		if (option.model != undefined && option.model != "") {
+			var $elem = $('#content ul.list-unstyled:first li').eq({{ (manufacturer ? 1 : 0) }});
+			if ($elem.length) {
+				$elem.html('<span class="text-prodecor">{{ text_model }}</span> ' + option.model);
+			}
+			$('input:hidden[name=\'option[model]\']').val(option.model);
+
+			return true;
+		}
+
+		return false;
+	},
+	sku: function(option) {
+		if (option.sku != undefined && option.sku != "") {
+			{% if not may_advanced_options_config['hide_pp_sku'] %}
+			var $elem = $('#content ul.list-unstyled:first li.product-sku');
+			if ($elem.length) {
+				$elem.html('<span class="text-prodecor">{{ may_advanced_options_language['text_sku'] }}</span> ' + option.sku);
+			} else {
+				$('#content ul.list-unstyled:first').append('<li class="product-sku"><span class="text-prodecor">{{ may_advanced_options_language['text_sku'] }}</span> ' + option.sku + '</li>');
+			}
+			{% endif %}
+			$('input:hidden[name=\'option[sku]\']').val(option.sku);
+
+			return true;
+		}
+
+		return false;
+	},
+	upc: function(option) {
+		if (option.upc != undefined && option.upc != "") {
+			{% if not may_advanced_options_config['hide_pp_upc'] %}
+			var $elem = $('#content ul.list-unstyled:first li.product-upc');
+			if ($elem.length) {
+				$elem.html('<span class="text-prodecor">{{ may_advanced_options_language['text_upc'] }}</span> ' + option.upc);
+			} else {
+				$('#content ul.list-unstyled:first').append('<li class="product-upc"><span class="text-prodecor">{{ may_advanced_options_language['text_upc'] }}</span> ' + option.upc + '</li>');
+			}
+			{% endif %}
+			$('input:hidden[name=\'option[upc]\']').val(option.upc);
+
+			return true;
+		}
+
+		return false;
+	},
+	ean: function(option) {
+		if (option.ean != undefined && option.ean != "") {
+			{% if not may_advanced_options_config['hide_pp_ean'] %}
+			var $elem = $('#content ul.list-unstyled:first li.product-ean');
+			if ($elem.length) {
+				$elem.html('<span class="text-prodecor">{{ may_advanced_options_language['text_ean'] }}</span> ' + option.ean);
+			} else {
+				$('#content ul.list-unstyled:first').append('<li class="product-ean"><span class="text-prodecor">{{ may_advanced_options_language['text_ean'] }}</span> ' + option.ean + '</li>');
+			}
+			{% endif %}
+
+			$('input:hidden[name=\'option[ean]\']').val(option.ean);
+
+			return true;
+		}
+
+		return false;
+	},
+	jan: function(option) {
+		if (option.jan != undefined && option.jan != "") {
+			{% if not may_advanced_options_config['hide_pp_jan'] %}
+			var $elem = $('#content ul.list-unstyled:first li.product-jan');
+			if ($elem.length) {
+				$elem.html('<span class="text-prodecor">{{ may_advanced_options_language['text_jan'] }}</span> ' + option.jan);
+			} else {
+				$('#content ul.list-unstyled:first').append('<li class="product-jan"><span class="text-prodecor">{{ may_advanced_options_language['text_jan'] }}</span> ' + option.jan + '</li>');
+			}
+			{% endif %}
+			$('input:hidden[name=\'option[jan]\']').val(option.jan);
+
+			return true;
+		}
+
+		return false;
+	},
+	isbn: function(option) {
+		if (option.isbn != undefined && option.isbn != "") {
+			{% if not may_advanced_options_config['hide_pp_isbn'] %}
+			var $elem = $('#content ul.list-unstyled:first li.product-isbn');
+			if ($elem.length) {
+				$elem.html('<span class="text-prodecor">{{ may_advanced_options_language['text_isbn'] }}</span> ' + option.isbn);
+			} else {
+				$('#content ul.list-unstyled:first').append('<li class="product-isbn"><span class="text-prodecor">{{ may_advanced_options_language['text_isbn'] }}</span> ' + option.isbn + '</li>');
+			}
+			{% endif %}
+			$('input:hidden[name=\'option[isbn]\']').val(option.isbn);
+
+			return true;
+		}
+
+		return false;
+	},
+	mpn: function(option) {
+		if (option.mpn != undefined && option.mpn != "") {
+			{% if not may_advanced_options_config['hide_pp_mpn'] %}
+			var $elem = $('#content ul.list-unstyled:first li.product-mpn');
+			if ($elem.length) {
+				$elem.html('<span class="text-prodecor">{{ may_advanced_options_language['text_mpn'] }}</span> ' + option.mpn);
+			} else {
+				$('#content ul.list-unstyled:first').append('<li class="product-mpn"><span class="text-prodecor">{{ may_advanced_options_language['text_mpn'] }}</span> ' + option.mpn + '</li>');
+			}
+			{% endif %}
+			$('input:hidden[name=\'option[mpn]\']').val(option.mpn);
+
+			return true;
+		}
+
+		return false;
+	},
+	location: function(option) {
+		if (option.location != undefined && option.location != "") {
+			{% if not may_advanced_options_config['hide_pp_location'] %}
+			var $elem = $('#content ul.list-unstyled:first li.product-location');
+			if ($elem.length) {
+				$elem.html('<span class="text-prodecor">{{ may_advanced_options_language['text_location'] }}</span> ' + option.location);
+			} else {
+				$('#content ul.list-unstyled:first').append('<li class="product-location"><span class="text-prodecor">{{ may_advanced_options_language['text_location'] }}</span> ' + option.location + '</li>');
+			}
+			{% endif %}
+			$('input:hidden[name=\'option[location]\']').val(option.location);
+
+			return true;
+		}
+
+		return false;
+	},
+	dimension: function(option) {
+		if (option.dimension_l != undefined && option.dimension_l != "") {
+			var dimension = MayHelper.Number.toI18nString(option.dimension_l, 2) + '{{ length_unit }}';
+			if (option.dimension_w) {
+				dimension += ' x ' + MayHelper.Number.toI18nString(option.dimension_w, 2) + '{{ length_unit }}';
+			}
+			if (option.dimension_h) {
+				dimension += ' x ' + MayHelper.Number.toI18nString(option.dimension_h, 2) + '{{ length_unit }}';
+			}
+			{% if not may_advanced_options_config['hide_pp_dimension'] %}
+			var $elem = $('#content ul.list-unstyled:first li.product-dimension');
+			if ($elem.length) {
+				$elem.html('<span class="text-prodecor">{{ may_advanced_options_language['text_dimension'] }}</span> ' + dimension);
+			} else {
+				$('#content ul.list-unstyled:first').append('<li class="product-dimension"><span class="text-prodecor">{{ may_advanced_options_language['text_dimension'] }}</span> ' + dimension + '</li>');
+			}
+			{% endif %}
+			$('input:hidden[name=\'option[dimension_l]\']').val(MayHelper.Number.toI18nString(option.dimension_l, 2));
+			$('input:hidden[name=\'option[dimension_w]\']').val(MayHelper.Number.toI18nString(option.dimension_w, 2));
+			$('input:hidden[name=\'option[dimension_h]\']').val(MayHelper.Number.toI18nString(option.dimension_h, 2));
+
+			return true;
+		}
+
+		return false;
+	},
+	quantity: function(option, advancedOption) {
+		if (option.subtract || option.quantity) {
+			advancedOption.quantity = parseInt(option.quantity);
+			if ((option.quantity == 0 && option.subtract != 1)) {
+				option.quantity = '{{ may_advanced_options_language['text_instock'] }}';
+				advancedOption.quantity = -1;
+			}
+			{% if not config_stock_display %}
+			if (option.quantity > 0) option.quantity = '{{ may_advanced_options_language['text_instock'] }}';
+			{% endif %}
+			var $elem = $('span.in-stock');
+			if ($elem.length) {
+				$elem.html((advancedOption.quantity != 0 ? option.quantity : '<del>{{ may_advanced_options_language['text_instock'] }}</del>'));
+			}
+
+			if (advancedOption.quantity != 0) {
+				$('#button-cart').prop('disabled', false);
+			} else {
+				$('#button-cart').prop('disabled', true);
+			}
+
+			return true;
+		}
+
+		return false;
+	},
+	stockStatus: function(option, advancedOption) {
+		if ((option.subtract == 1 && advancedOption.quantity == 0 && parseInt(option.stock_status_id)) ||
+			(option.subtract == 0 && option.quantity == 0 && parseInt(option.stock_status_id))) {
+			var $elem = $('span.in-stock');
+			if ($elem.length) {
+				$elem.html(option.stock_status);
+			}
+
+			return true;
+		}
+
+		return false;
+	},
+	price: function(prices) {
+		var price = MayHelper.Price.toString(prices.price);
+		var special = MayHelper.Price.toString(prices.special);
+		var base = MayHelper.Price.toString(prices.base);
+		
+		{% if not special %}
+		$('h2.pro-price').html(price);
+		{% else %}
+		$('h2.pro-price').html(special);
+		{% endif %} // not special
+		{% if tax %}
+		$('#content ul.list-unstyled.price-desc li').eq(1).html('{{ text_tax }} ' + base);
+		{% endif %} // tax
+	},
+	point: function(point) {
+		
+	},
+	weight: function(weight) {
+		var $elem = $('#content ul.list-unstyled:first li.product-weight');
+		if ($elem.length) {
+			$elem.html('<span class="text-prodecor">{{ text_weight }}</span> ' + MayHelper.Number.toI18nString(weight, 2) + '{{ weight_unit }}');
+		} else if (weight) {
+			$('#content ul.list-unstyled:first').append('<li class="product-weight"><span class="text-prodecor">{{ text_weight }}</span> ' + MayHelper.Number.toI18nString(weight, 2) + '{{ weight_unit }}</li>');
+		}
+		$('input:hidden[name=\'option[weight]\']').val(MayHelper.Number.toI18nString(weight, 2));
+	},
+	image: function(option) {
+		if (option.product_images != undefined) {
+			var newAdditionalImages = [];
+			var newReplaceImages = [];
+			var currentImagesCount = $('#additional.owl-carousel a').length;
+			option.product_images.forEach(function(item, index) {
+				if (item['origin'] == "") {
+					return;
+				}
+
+				if (newReplaceImages.length < currentImagesCount) {
+					newReplaceImages.push('<a href="' + item['popup'] + '" data-image="' + item['popup'] + '" data-zoom-image="' + item['popup'] + '"><img src="' + item['thumb'] + '" class="img-responsive center-block col-xs-12" alt="additional image"/></a>');
+				} else {
+					newAdditionalImages.push('<a href="' + item['popup'] + '" data-image="' + item['popup'] + '" data-zoom-image="' + item['popup'] + '"><img src="' + item['thumb'] + '" class="img-responsive center-block col-xs-12" alt="additional image" /></a>');
+				}
+			});
+
+			var carousel = $('#additional.owl-carousel').data('owlCarousel');
+			for (var k=0;k<newReplaceImages.length;k++) {
+				carousel.removeItem(k);
+				carousel.addItem(newReplaceImages[k], k);
+			}
+
+			carousel.goTo(0);
+
+			if($(window).width() > 991) {
+				var z_index = 0;
+	
+				$('.thumbnails a, #additional a').off('click');
+				$('.thumbnails a, #additional a').click(function() {
+					var smallImage = $(this).attr('data-image');
+					var largeImage = $(this).attr('data-zoom-image');
+					var ez =   $('#inspzoom').data('elevateZoom');	
+					$('.thumbnail').attr('href', largeImage);
+					ez.swaptheimage(smallImage, largeImage); 
+					z_index = $(this).index('.thumbnails a, #additional a');
+					return false;
+				});
+
+				$('#additional a').eq(0).trigger('click');
+
+				$(document).off('click', '.open-popup-image');
+				$(document).on('click', '.open-popup-image', function () {
+					$('.popup-gallery').magnificPopup('open', z_index);
+					return false;
+				});
+			}
+			$('input:hidden[name=\'option[image]\']').val(option.product_images[0]['origin']);
+
+			return true;
+		}
+
+		return false;
+	}
+});
+--></script>
+{% endif %}

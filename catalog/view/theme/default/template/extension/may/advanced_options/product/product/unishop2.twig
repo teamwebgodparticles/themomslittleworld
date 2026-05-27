@@ -1,0 +1,397 @@
+{% if may_advanced_options %}
+<div id="may-advanced-options" class="hidden">
+{{ may_advanced_options_template.hidden }}
+{% if not options or options|length == 0 %}
+<div class="{{ is_quick_view ? 'quick-order' : 'product-page' }}__option option col-sm-12">
+{% endif %}
+{{ may_advanced_options_template.options }}
+{% if not options or options|length == 0 %}
+</div>
+{% endif %}
+</div>
+{{ may_advanced_options_template.style }}
+{{ may_advanced_options_template.js_helper }}
+{{ may_advanced_options_template.js_plugin }}
+<script type="text/javascript"><!--
+{% if not is_quick_view %}
+$('.product-block .product-page__cart').before($('#may-advanced-options').html());
+{% else %}
+$('.quick-order__product').append($('#may-advanced-options').html());
+{% endif %}
+$('#may-advanced-options').remove();
+
+$('{{ is_quick_view ? '.quick-order__product' : '.product-block'}}').mayAdvancedOptions({
+	prices: {
+		price: MayHelper.Price.toNumber("{{ price }}"),
+		special: MayHelper.Price.toNumber("{{ special }}"),
+		base: MayHelper.Price.toNumber("{{ tax }}")
+	},
+	point: parseInt("{{ points ? points : 0 }}"),
+	weight: parseFloat("{{ weight_value ? weight_value : 0 }}"),
+
+	actionButtonSelector: ['#button-cart'],
+	quantityErrorBefore: $('input[name="quantity"]'),
+	quantityErrorMessage: "{{ may_advanced_options_language['error_option_stock'] }}",
+
+	preselect: {
+		id: {{ preselected_option_value_id ?: 0 }},
+		wait: 0
+	},
+
+	currentProductId: {{ product_id }},
+	selectFirstOption: {{ may_advanced_options_config['select_first_option'] }}
+},{
+	model: function(option) {
+		if (option.model != undefined && option.model != "") {
+			var $elem = $('.product-data .product-data__item.model');
+			if ($elem.length) {
+				$elem.html('<div class="product-data__item-div"><span class="product-data__item-span">{{ text_model }}</span></div> ' + option.model);
+			}
+			$('input:hidden[name=\'option[model]\']').val(option.model);
+
+			return true;
+		}
+
+		return false;
+	},
+	sku: function(option) {
+		if (option.sku != undefined && option.sku != "") {
+			{% if not may_advanced_options_config['hide_pp_sku'] %}
+			var $elem = $('.product-data .product-data__item.sku');
+			if ($elem.length) {
+				$elem.html('<div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_sku'] }}:</span></div> ' + option.sku);
+			} else {
+				$('.product-data').append('<div class="product-data__item sku"><div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_sku'] }}:</span></div> ' + option.sku + '</div>');
+			}
+			{% endif %}
+			$('input:hidden[name=\'option[sku]\']').val(option.sku);
+
+			return true;
+		}
+
+		return false;
+	},
+	upc: function(option) {
+		if (option.upc != undefined && option.upc != "") {
+			{% if not may_advanced_options_config['hide_pp_upc'] %}
+			var $elem = $('.product-data .product-data__item.upc');
+			if ($elem.length) {
+				$elem.html('<div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_upc'] }}:</span></div> ' + option.upc);
+			} else {
+				$('.product-data').append('<div class="product-data__item upc"><div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_upc'] }}:</span></div> ' + option.upc + '</div>');
+			}
+			{% endif %}
+			$('input:hidden[name=\'option[upc]\']').val(option.upc);
+
+			return true;
+		}
+
+		return false;
+	},
+	ean: function(option) {
+		if (option.ean != undefined && option.ean != "") {
+			{% if not may_advanced_options_config['hide_pp_ean'] %}
+			var $elem = $('.product-data .product-data__item.ean');
+			if ($elem.length) {
+				$elem.html('<div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_ean'] }}:</span></div> ' + option.ean);
+			} else {
+				$('.product-data').append('<div class="product-data__item ean"><div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_ean'] }}:</span></div> ' + option.ean + '</div>');
+			}
+			{% endif %}
+
+			$('input:hidden[name=\'option[ean]\']').val(option.ean);
+
+			return true;
+		}
+
+		return false;
+	},
+	jan: function(option) {
+		if (option.jan != undefined && option.jan != "") {
+			{% if not may_advanced_options_config['hide_pp_jan'] %}
+			var $elem = $('.product-data .product-data__item.jan');
+			if ($elem.length) {
+				$elem.html('<div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_jan'] }}:</span></div> ' + option.jan);
+			} else {
+				$('.product-data').append('<div class="product-data__item jan"><div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_jan'] }}:</span></div> ' + option.jan + '</div>');
+			}
+			{% endif %}
+			$('input:hidden[name=\'option[jan]\']').val(option.jan);
+
+			return true;
+		}
+
+		return false;
+	},
+	isbn: function(option) {
+		if (option.isbn != undefined && option.isbn != "") {
+			{% if not may_advanced_options_config['hide_pp_isbn'] %}
+			var $elem = $('.product-data .product-data__item.isbn');
+			if ($elem.length) {
+				$elem.html('<div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_isbn'] }}:</span></div> ' + option.isbn);
+			} else {
+				$('.product-data').append('<div class="product-data__item isbn"><div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_isbn'] }}:</span></div> ' + option.isbn + '</div>');
+			}
+			{% endif %}
+			$('input:hidden[name=\'option[isbn]\']').val(option.isbn);
+
+			return true;
+		}
+
+		return false;
+	},
+	mpn: function(option) {
+		if (option.mpn != undefined && option.mpn != "") {
+			{% if not may_advanced_options_config['hide_pp_mpn'] %}
+			var $elem = $('.product-data .product-data__item.mpn');
+			if ($elem.length) {
+				$elem.html('<div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_mpn'] }}:</span></div> ' + option.mpn);
+			} else {
+				$('.product-data').append('<div class="product-data__item mpn"><div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_mpn'] }}:</span></div> ' + option.mpn + '</div>');
+			}
+			{% endif %}
+			$('input:hidden[name=\'option[mpn]\']').val(option.mpn);
+
+			return true;
+		}
+
+		return false;
+	},
+	location: function(option) {
+		if (option.location != undefined && option.location != "") {
+			{% if not may_advanced_options_config['hide_pp_location'] %}
+			var $elem = $('.product-data .product-data__item.location');
+			if ($elem.length) {
+				$elem.html('<div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_location'] }}:</span></div> ' + option.location);
+			} else {
+				$('.product-data').append('<div class="product-data__item location"><div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_location'] }}:</span></div> ' + option.location + '</div>');
+			}
+			{% endif %}
+			$('input:hidden[name=\'option[location]\']').val(option.location);
+
+			return true;
+		}
+
+		return false;
+	},
+	dimension: function(option) {
+		if (option.dimension_l != undefined && option.dimension_l != "") {
+			var dimension = MayHelper.Number.toI18nString(option.dimension_l, 2) + '{{ length_unit }}';
+			if (option.dimension_w) {
+				dimension += ' x ' + MayHelper.Number.toI18nString(option.dimension_w, 2) + '{{ length_unit }}';
+			}
+			if (option.dimension_h) {
+				dimension += ' x ' + MayHelper.Number.toI18nString(option.dimension_h, 2) + '{{ length_unit }}';
+			}
+			{% if not may_advanced_options_config['hide_pp_dimension'] %}
+			var $elem = $('.product-data .product-data__item.dimension');
+			if ($elem.length) {
+				$elem.html('<div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_dimension'] }}:</span></div> ' + dimension);
+			} else {
+				$('.product-data').append('<div class="product-data__item dimension"><div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_dimension'] }}:</span></div> ' + dimension + '</div>');
+			}
+			{% endif %}
+			$('input:hidden[name=\'option[dimension_l]\']').val(MayHelper.Number.toI18nString(option.dimension_l, 2));
+			$('input:hidden[name=\'option[dimension_w]\']').val(MayHelper.Number.toI18nString(option.dimension_w, 2));
+			$('input:hidden[name=\'option[dimension_h]\']').val(MayHelper.Number.toI18nString(option.dimension_h, 2));
+
+			return true;
+		}
+
+		return false;
+	},
+	quantity: function(option, advancedOption) {
+		if (option.subtract || option.quantity) {
+			advancedOption.quantity = parseInt(option.quantity);
+			if ((option.quantity == 0 && option.subtract != 1)) {
+				option.quantity = '{{ may_advanced_options_language['text_instock'] }}';
+				advancedOption.quantity = -1;
+			}
+			{% if not config_stock_display %}
+			if (option.quantity > 0) option.quantity = '{{ may_advanced_options_language['text_instock'] }}';
+			{% endif %}
+			var $elem = $('.product-data .product-data__item.stock');
+			if ($elem.length) {
+				$elem.html('<div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_stock'] }}:</span></div> ' + (advancedOption.quantity != 0 ? option.quantity : '<del>{{ may_advanced_options_language['text_instock'] }}</del>'));
+			}
+
+			if (advancedOption.quantity != 0) {
+				$('#button-cart').prop('disabled', false);
+			} else {
+				$('#button-cart').prop('disabled', true);
+			}
+
+			return true;
+		}
+
+		return false;
+	},
+	stockStatus: function(option, advancedOption) {
+		if ((option.subtract == 1 && advancedOption.quantity == 0 && parseInt(option.stock_status_id)) ||
+			(option.subtract == 0 && option.quantity == 0 && parseInt(option.stock_status_id))) {
+			var $elem = $('.product-data .product-data__item.stock');
+			if ($elem.length) {
+				$elem.html('<div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_stock'] }}:</span></div> ' + option.stock_status);
+			}
+
+			return true;
+		}
+
+		return false;
+	},
+	price: function(prices) {
+		var price = MayHelper.Price.toString(prices.price);
+		var special = MayHelper.Price.toString(prices.special);
+		var base = MayHelper.Price.toString(prices.base);
+		
+		{% if not special %}
+		$('.{{ is_quick_view ? 'quick-order' : 'product-page' }}__price.price').html(price);
+		{% else %}
+		$('.{{ is_quick_view ? 'quick-order' : 'product-page' }}__price.price .price-old').html(price);
+		$('.{{ is_quick_view ? 'quick-order' : 'product-page' }}__price.price .price-new').html(special);
+		{% endif %} // not special
+		$('.{{ is_quick_view ? 'quick-order' : 'product-page' }}__price.price').attr('data-price', prices.price)
+		$('.{{ is_quick_view ? 'quick-order' : 'product-page' }}__price.price').attr('data-special', prices.special)
+
+		{% if tax %}
+		$('.price-tax').html("{{ text_tax }} " + base);
+		{% endif %} // tax
+	},
+	point: function(point) {
+	},
+	weight: function(weight) {
+		var $elem = $('.product-data .product-data__item.weight');
+		if ($elem.length) {
+			$elem.html('<div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_stock'] }}:</span></div> ' + MayHelper.Number.toI18nString(weight, 2) + '{{ weight_unit }}');
+		} else if (weight) {
+			$('.product-data').append('<div class="product-data__item weight"><div class="product-data__item-div"><span class="product-data__item-span">{{ may_advanced_options_language['text_weight'] }}:</span></div> ' + MayHelper.Number.toI18nString(weight, 2) + '{{ weight_unit }}</div>');
+		}
+		$('input:hidden[name=\'option[weight]\']').val(MayHelper.Number.toI18nString(weight, 2));
+	},
+	image: function(option) {
+		if (option.product_images != undefined) {
+			var newAdditionalImages = [];
+			var newReplaceImages = [];
+			{% if not is_quick_view %}
+			var currentImagesCount = $('.product-page__image-main img.product-page__image-main-img').length;
+			option.product_images.forEach(function(item, index) {
+				if (item['origin'] == "") {
+					return;
+				}
+
+				if (newReplaceImages.length < currentImagesCount) {
+					newReplaceImages.push(item);
+				} else {
+					newAdditionalImages.push(item);
+				}
+			});
+
+			if ($('.product-page__image-main-carousel').hasClass('owl-carousel')) {
+				var carousel = $('.product-page__image-main-carousel.owl-carousel');
+				var thumbCarousel = $('.product-page__image-addit.owl-carousel');
+
+				if (newReplaceImages.length == currentImagesCount) {
+					var items = [];
+					var thumbs = [];
+					for (var k=0;k<newReplaceImages.length;k++) {
+						var item = newReplaceImages[k];
+						items.push('<img src="' + item['popup'] + '" data-thumb="' + item['popup'] + '" data-full="' + item['popup'] + '" width="{{ thumb_width }}" height="{{ thumb_height }}" loading="lazy" class="product-page__image-main-img img-responsive" />');
+						thumbs.push('<img src="' + item['popup'] + '" class="product-page__image-addit-img addit-img-' + k + ' img-responsive" loading="lazy" data-thumb="' + item['popup'] + '" width="{{ additional_width }}" height="{{ additional_height }}" />');
+					}
+					for (var k=0;k<newAdditionalImages.length;k++) {
+						var item = newAdditionalImages[k];
+						items.push('<img src="' + item['popup'] + '" data-thumb="' + item['popup'] + '" data-full="' + item['popup'] + '" width="{{ thumb_width }}" height="{{ thumb_height }}" loading="lazy" class="product-page__image-main-img img-responsive" />');
+						thumbs.push('<img src="' + item['popup'] + '" class="product-page__image-addit-img addit-img-' + (k + newReplaceImages.length) + ' img-responsive" loading="lazy" data-thumb="' + item['popup'] + '" width="{{ additional_width }}" height="{{ additional_height }}" />');
+					}
+
+					carousel.trigger('replace.owl.carousel', items.join(''));
+					if (thumbCarousel.length) {
+						thumbCarousel.trigger('replace.owl.carousel', thumbs.join(''));
+					}
+				} else {
+					for (var k=0;k<newReplaceImages.length;k++) {
+						var item = newReplaceImages[k];
+						carousel.trigger('remove.owl.carousel', k);
+						carousel.trigger('add.owl.carousel', ['<img src="' + item['popup'] + '" data-thumb="' + item['popup'] + '" data-full="' + item['popup'] + '" width="{{ thumb_width }}" height="{{ thumb_height }}" loading="lazy" class="product-page__image-main-img img-responsive" />', k]);
+
+						if (thumbCarousel.length) {
+							thumbCarousel.trigger('remove.owl.carousel', k);
+							thumbCarousel.trigger('add.owl.carousel', ['<img src="' + item['popup'] + '" class="product-page__image-addit-img addit-img-' + k + ' img-responsive" loading="lazy" data-thumb="' + item['popup'] + '" width="{{ additional_width }}" height="{{ additional_height }}" />', k]);	
+						}
+					}
+				}
+							
+				carousel.trigger('refresh.owl.carousel');
+				carousel.trigger('to.owl.carousel', 0);
+				thumbCarousel.trigger('refresh.owl.carousel');
+				thumbCarousel.trigger('to.owl.carousel', 0);
+				thumbCarousel.find('img.selected').removeClass('selected');
+			} else {
+				var item = newReplaceImages[0];
+				$('.product-page__image-main-carousel img').eq(0).attr('src', item['popup']); 
+				$('.product-page__image-main-carousel img').eq(0).attr('data-thumb', item['popup']); 
+				$('.product-page__image-main-carousel img').eq(0).attr('data-full', item['popup']); 
+			}
+			{% else %}
+			var currentImagesCount = $('.quick-order__image-additional img.quick-order__image-additional-img').length;
+			option.product_images.forEach(function(item, index) {
+				if (item['origin'] == "") {
+					return;
+				}
+
+				if (newReplaceImages.length < currentImagesCount) {
+					newReplaceImages.push(item);
+				} else {
+					newAdditionalImages.push(item);
+				}
+			});
+
+			var thumbCarousel = $('.quick-order__image-additional.owl-carousel');
+
+			if (newReplaceImages.length == currentImagesCount) {
+				var thumbs = [];
+				for (var k=0;k<newReplaceImages.length;k++) {
+					var item = newReplaceImages[k];
+					thumbs.push('<img src="' + item['popup'] + '" class="quick-order__image-additional-img img-responsive" data-image="' + item['popup'] + '" />');
+				}
+				for (var k=0;k<newAdditionalImages.length;k++) {
+					var item = newAdditionalImages[k];
+					thumbs.push('<img src="' + item['popup'] + '" class="quick-order__image-additional-img img-responsive" data-image="' + item['popup'] + '" />');
+				}
+
+				if (thumbCarousel.length) {
+					thumbCarousel.trigger('replace.owl.carousel', thumbs.join(''));
+				}
+			} else {
+				for (var k=0;k<newReplaceImages.length;k++) {
+					var item = newReplaceImages[newReplaceImages.length - k - 1];
+
+					if (thumbCarousel.length) {
+						thumbCarousel.trigger('remove.owl.carousel', k);
+						thumbCarousel.trigger('add.owl.carousel', ['<img src="' + item['popup'] + '" class="quick-order__image-additional-img img-responsive" data-thumb="' + item['popup'] + '" />', k]);	
+					}
+				}
+			}
+
+			if (thumbCarousel.length) {
+				thumbCarousel.trigger('refresh.owl.carousel');
+				thumbCarousel.trigger('to.owl.carousel', 0);
+				thumbCarousel.find('img.selected').removeClass('selected');
+			}
+
+			var item = newReplaceImages[0];
+			$('.quick-order__image-main img').eq(0).attr('src', item['popup']); 
+			$('.quick-order__image-main img').eq(0).attr('data-thumb', item['popup']); 
+			$('.quick-order__image-main img').eq(0).attr('data-full', item['popup']); 
+			{% endif %}
+
+			$('input:hidden[name=\'option[image]\']').val(option.product_images[0]['origin']);
+
+			return true;
+		}
+
+		return false;
+	}
+});
+--></script>
+{% endif %}

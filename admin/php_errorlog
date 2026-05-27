@@ -1,0 +1,34 @@
+[17-Feb-2026 16:00:56 Asia/Kolkata] PHP Fatal error:  Uncaught Exception: Error: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'recurring_id` = '0'' at line 1<br />Error No: 1064<br />SELECT `product_id` FROM `oc_product_recurring` WHERE `product_id` = '35' AND `customer_group_id = '1' AND `recurring_id` = '0' in /home/customer/www/themomslittleworld.com/public_html/system/library/db/mysqli.php:49
+Stack trace:
+#0 /home/customer/www/themomslittleworld.com/momstorage/modification/system/library/db.php(55): DB\MySQLi->query('SELECT `product...')
+#1 /home/customer/www/themomslittleworld.com/public_html/admin/model/catalog/product.php(58): DB->query('SELECT `product...')
+#2 /home/customer/www/themomslittleworld.com/momstorage/modification/system/engine/loader.php(248): ModelCatalogProduct->addProduct(Array)
+#3 /home/customer/www/themomslittleworld.com/public_html/system/engine/proxy.php(47): Loader->{closure}(Array, Array)
+#4 /home/customer/www/themomslittleworld.com/public_html/admin/controller/catalog/product.php(23): Proxy->__call('addProduct', Array)
+#5 /home/customer/www/themomslittleworld.com/momstorage/modification/system/engine/action.php(79): ControllerCatalogProduct->add()
+#6 /home/customer/www/themomslittleworld.com/public_html/admin/controller/startup/router.php(26): Action->execute(Object(Registry), Array)
+#7 /home/customer/www/themomslittleworld.com/momstorage/modification/system/engine/action.php(79): ControllerStartupRouter->index()
+#8 /home/customer/www/themomslittleworld.com/momstorage/modification/system/engine/router.php(77): Action->execute(Object(Registry))
+#9 /home/customer/www/themomslittleworld.com/momstorage/modification/system/engine/router.php(66): Router->execute(Object(Action))
+#10 /home/customer/www/themomslittleworld.com/public_html/system/framework.php(179): Router->dispatch(Object(Action), Object(Action))
+#11 /home/customer/www/themomslittleworld.com/public_html/system/startup.php(104): require_once('/home/customer/...')
+#12 /home/customer/www/themomslittleworld.com/public_html/admin/index.php(19): start('admin')
+#13 {main}
+  thrown in /home/customer/www/themomslittleworld.com/public_html/system/library/db/mysqli.php on line 49
+[17-Feb-2026 16:05:07 Asia/Kolkata] PHP Fatal error:  Uncaught Exception: Error: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'recurring_id` = '0'' at line 1<br />Error No: 1064<br />SELECT `product_id` FROM `oc_product_recurring` WHERE `product_id` = '36' AND `customer_group_id = '1' AND `recurring_id` = '0' in /home/customer/www/themomslittleworld.com/public_html/system/library/db/mysqli.php:49
+Stack trace:
+#0 /home/customer/www/themomslittleworld.com/momstorage/modification/system/library/db.php(55): DB\MySQLi->query('SELECT `product...')
+#1 /home/customer/www/themomslittleworld.com/public_html/admin/model/catalog/product.php(58): DB->query('SELECT `product...')
+#2 /home/customer/www/themomslittleworld.com/momstorage/modification/system/engine/loader.php(248): ModelCatalogProduct->addProduct(Array)
+#3 /home/customer/www/themomslittleworld.com/public_html/system/engine/proxy.php(47): Loader->{closure}(Array, Array)
+#4 /home/customer/www/themomslittleworld.com/public_html/admin/controller/catalog/product.php(23): Proxy->__call('addProduct', Array)
+#5 /home/customer/www/themomslittleworld.com/momstorage/modification/system/engine/action.php(79): ControllerCatalogProduct->add()
+#6 /home/customer/www/themomslittleworld.com/public_html/admin/controller/startup/router.php(26): Action->execute(Object(Registry), Array)
+#7 /home/customer/www/themomslittleworld.com/momstorage/modification/system/engine/action.php(79): ControllerStartupRouter->index()
+#8 /home/customer/www/themomslittleworld.com/momstorage/modification/system/engine/router.php(77): Action->execute(Object(Registry))
+#9 /home/customer/www/themomslittleworld.com/momstorage/modification/system/engine/router.php(66): Router->execute(Object(Action))
+#10 /home/customer/www/themomslittleworld.com/public_html/system/framework.php(179): Router->dispatch(Object(Action), Object(Action))
+#11 /home/customer/www/themomslittleworld.com/public_html/system/startup.php(104): require_once('/home/customer/...')
+#12 /home/customer/www/themomslittleworld.com/public_html/admin/index.php(19): start('admin')
+#13 {main}
+  thrown in /home/customer/www/themomslittleworld.com/public_html/system/library/db/mysqli.php on line 49
